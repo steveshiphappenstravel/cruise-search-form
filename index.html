@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- CRITICAL: Load script ASYNC + DEFER to avoid blocking -->
+  <script
+    type="text/javascript"
+    src="https://contents.odysol.com/Content/WebApps/OdyVExplore/OVExplore.min.js"
+    async
+    defer>
+  </script>
+
+  <style>
+  /* =========================================================
+      LOADING SKELETON - Shows immediately while JS loads
+      ========================================================= */
+  .search-skeleton {
+    display: flex;
+    gap: 8px;
+    padding: 16px;
+    background: transparent;
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  .search-skeleton.hidden {
+    display: none;
+  }
+
+  .skeleton-field {
+    flex: 1;
+    height: 35px;
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 5px;
+    min-width: 150px;
+  }
+
+  .skeleton-button {
+    width: 120px;
+    height: 35px;
+    background: linear-gradient(90deg, #ffa500 25%, #ff8c00 50%, #ffa500 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 5px;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .search-skeleton {
+      flex-direction: column;
+    }
+    .skeleton-field, .skeleton-button {
+      width: 100%;
+    }
+  }
+
+  /* =========================================================
+      ORIGINAL STYLES (Keep all your existing styles)
+      ========================================================= */
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    font-family: 'Poppins', sans-serif !important;
+  }
+
+  #odysseus,
+  #OVExploreContainer,
+  #OVExploreContainer * {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #OVExploreContainer .od-search-form-fields,
+  #OVExploreContainer .od-fields-wrapper,
+  #OVExploreContainer .od-form-fields {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  @media (min-width: 769px) {
+    #OVExploreContainer .od-search-form-fields,
+    #OVExploreContainer .od-fields-wrapper,
+    #OVExploreContainer .od-form-fields {
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+    }
+
+    #OVExploreContainer .od-field-wrapper,
+    #OVExploreContainer .od-input-wrapper {
+      flex: 1 1 auto !important;
+      min-width: 150px !important;
+    }
+  }
+
+  @media (max-width: 768px) {
+    #OVExploreContainer .od-field-wrapper,
+    #OVExploreContainer .od-input-wrapper {
+      width: 100% !important;
+      margin-bottom: 0 !important;
+    }
+  }
+
+  #OVExploreContainer .od-tab-form-wrapper .od-form-wrapper .od-input-wrapper {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  #OVExploreContainer .multiselect__tags,
+  #OVExploreContainer .od-input-wrapper > div,
+  #OVExploreContainer .od-field-wrapper > div {
+    background-color: #ffffff !important;
+    border: 0.5px solid #000000 !important;
+    border-radius: 5px !important;
+    position: relative !important;
+    height: 35px !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: center;
+    min-height: 35px !important;
+    max-height: 35px !important;
+  }
+
+  #OVExploreContainer .multiselect__single,
+  #OVExploreContainer .multiselect__input,
+  #OVExploreContainer input {
+    color: #000000 !important;
+    background-color: transparent !important;
+    padding-left: 40px !important;
+    -webkit-text-fill-color: #000000 !important;
+    border: none !important;
+    height: 35px !important;
+    line-height: 35px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  #OVExploreContainer .multiselect__tags span,
+  #OVExploreContainer .multiselect__single {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+
+  #OVExploreContainer .multiselect__content-wrapper,
+  #OVExploreContainer .multiselect__content {
+    background-color: #ffffff !important;
+    border: 1px solid #ccc !important;
+  }
+
+  #OVExploreContainer .multiselect__option {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  #OVExploreContainer .multiselect__option--highlight {
+    background-color: #f2f2f2 !important;
+    color: #000000 !important;
+  }
+
+  #OVExploreContainer .od-icon {
+    position: absolute !important;
+    left: 12px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10 !important;
+    display: flex !important;
+    align-items: center !important;
+    pointer-events: none !important;
+  }
+
+  #OVExploreContainer .od-icon svg,
+  #OVExploreContainer .od-icon svg path {
+    fill: #000000 !important;
+    stroke: (0, 0%, 8%, 0) !important;
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  #OVExploreContainer .od-header-info,
+  #OVExploreContainer .od-search-results-info,
+  #OVExploreContainer .od-results-count-label,
+  #OVExploreContainer .od-results-count-value,
+  #OVExploreContainer [class*="itinerar"],
+  #OVExploreContainer [class*="sailing"] {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-weight: 600 !important;
+  }
+
+  #OVExploreContainer .od-reset-btn-wrapper svg,
+  #OVExploreContainer .od-reset-btn-wrapper path,
+  #OVExploreContainer .od-reset-btn-wrapper i {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+    stroke: #ffffff !important;
+  }
+
+  #OVExploreContainer .btn-search {
+    background-color: #ff8c00 !important;
+    color: #000000 !important;
+    border-radius: 5px !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding-left: 45px !important;
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 35px !important;
+    min-height: 35px !important;
+  }
+
+  #OVExploreContainer .btn-search .od-icon,
+  #OVExploreContainer .btn-search svg {
+    position: absolute !important;
+    left: 15px !important;
+    fill: #000000 !important;
+    margin: 0 !important;
+  }
+
+  #OVExploreContainer .multiselect__select:before {
+    border-color: #000000 transparent transparent !important;
+  }
+
+  #OVExploreContainer .od-destination-type-filter {
+    display: none !important;
+  }
+
+  #odysseus #OVExploreContainer #cruise .cruiseform .itineraties-found {
+    display: none !important;
+  }
+
+  #odysseus #OVExploreContainer .od-results-wrapper {
+    max-width: calc(100% - 20px);
+    position: relative;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 5px;
+    text-align: center;
+  }
+
+  #odysseus #OVExploreContainer #cruise .cruiseform .itineraties-found span.number {
+    font-size: 0.75rem;
+  }
+
+  #odysseus #OVExploreContainer #cruise .cruiseform .itineraties-found span {
+    margin: 0;
+    font-size: 0.75rem;
+  }
+
+  #odysseus #OVExploreContainer .od-tab-form-wrapper .od-form-wrapper .od-input-wrapper {
+    margin: 0;
+    padding: 2px 2px;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    position: relative;
+    min-width: 220px;
+    -webkit-box-flex: 1;
+    -ms-flex: 1 0;
+    flex: 1 0;
+    -ms-flex-preferred-size: var(--grid-col);
+    flex-basis: var(--grid-col);
+    -ms-flex-positive: 1;
+    flex-grow: 1;
+    max-width: 500px;
+  }
+  </style>
+
+  <script>
+    window.OVExplore1 = {
+      preferences: {
+        languageId: "1",
+        siteItemId: "1371101",
+        sid1: "",
+        sid2: "",
+        referrer: "",
+        resultWindowType: "_blank",
+      },
+      siteSettings: {
+        productType: "cruise",
+        domain: "book.shiphappenstravel.com",
+        numberOfCols: 6,
+        themeColor: "#ffffff|#ffffff|#000000|#000000"
+      }
+    };
+
+    // Progressive enhancement: Hide skeleton when form loads
+    document.addEventListener('DOMContentLoaded', function() {
+      const checkFormLoaded = setInterval(function() {
+        const formElement = document.querySelector('ody-search-form');
+        const hasContent = formElement && formElement.shadowRoot || 
+                          document.querySelector('#OVExploreContainer');
+        
+        if (hasContent) {
+          const skeleton = document.getElementById('loading-skeleton');
+          if (skeleton) {
+            skeleton.classList.add('hidden');
+          }
+          clearInterval(checkFormLoaded);
+        }
+      }, 100);
+
+      // Timeout fallback - hide skeleton after 3 seconds regardless
+      setTimeout(function() {
+        const skeleton = document.getElementById('loading-skeleton');
+        if (skeleton) {
+          skeleton.classList.add('hidden');
+        }
+        clearInterval(checkFormLoaded);
+      }, 3000);
+    });
+  </script>
+</head>
+<body>
+  <div id="sht-cruise-search">
+    <!-- Loading skeleton - shows immediately -->
+    <div id="loading-skeleton" class="search-skeleton">
+      <div class="skeleton-field"></div>
+      <div class="skeleton-field"></div>
+      <div class="skeleton-field"></div>
+      <div class="skeleton-field"></div>
+      <div class="skeleton-button"></div>
+    </div>
+    
+    <!-- Actual form - loads asynchronously -->
+    <ody-search-form search-form-settings="OVExplore1"></ody-search-form>
+  </div>
+</body>
+</html>
